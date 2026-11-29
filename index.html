@@ -501,6 +501,19 @@ main a { text-decoration: underline; text-underline-offset: 2px; }
 #v2-tour { position: fixed; inset: 0; z-index: 140; background: rgba(20,24,30,.55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; animation: v2-pop .2s ease both; }
 .v2-tour-card { width: min(520px, 100%); background: #fff; border-radius: 26px; padding: 22px 26px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
 html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
+
+/* final-exam countdown */
+.v2-cd-glow { position: absolute; inset: -40%; background: radial-gradient(circle at 30% 30%, rgba(233,95,67,.35), transparent 40%), radial-gradient(circle at 75% 70%, rgba(47,156,142,.3), transparent 42%); animation: v2-glow 14s linear infinite; pointer-events: none; }
+@keyframes v2-glow { to { transform: rotate(360deg); } }
+.v2-cd-num { font-family: var(--font-heading); font-weight: 800; font-size: clamp(30px, 6vw, 48px); line-height: 1; font-variant-numeric: tabular-nums; color: #fff; display: inline-block; }
+.v2-cd-lab { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-top: 6px; }
+.v2-flip { animation: v2-flip .45s cubic-bezier(.2,.8,.2,1.2); }
+@keyframes v2-flip { 0% { transform: translateY(-40%) scale(.9); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.v2-hourglass { display: inline-block; animation: v2-hg 3s ease-in-out infinite; }
+@keyframes v2-hg { 0%, 70% { transform: rotate(0); } 85%, 100% { transform: rotate(180deg); } }
+.v2-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; opacity: .2; animation: v2-tw 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes v2-tw { 50% { opacity: .9; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .v2-cd-glow, .v2-flip, .v2-hourglass, .v2-star { animation: none !important; } }
 </style>
 </helmet>
 <div style="font-family:var(--font-body);color:var(--color-text);min-height:100vh;background:var(--color-bg)">
@@ -518,7 +531,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
       <button style="{{ chipStyle }}" sc-camel-on-click="{{ showKeys }}">⌨ Keys</button>
       <button style="{{ chipStyle }}" sc-camel-on-click="{{ openTips }}">❓ Tips</button>
     </div>
-    <div style="padding:0 22px 14px"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--color-accent-300);margin-bottom:5px">{{ sideXP }}</div><div style="height:5px;border-radius:999px;background:rgba(250,246,240,.15);overflow:hidden"><div style="{{ sideBar }}"></div></div></div>
+    <div style="padding:0 22px 14px"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--color-accent-300);margin-bottom:5px">{{ sideXP }}</div><div style="height:5px;border-radius:999px;background:rgba(250,246,240,.15);overflow:hidden"><div style="{{ sideBar }}"></div></div><div style="margin-top:10px"><span data-cd="side" style="{{ cdSideStyle }}">{{ cdSide }}</span></div></div>
     <nav id="w1-nav" style="{{ navStyle }}">
       <button style="{{ homeNavStyle }}" sc-camel-on-click="{{ goHome }}"><span style="width:22px;text-align:center">⌂</span><span style="flex:1;text-align:left">Home</span><span style="{{ newsDotStyle }}">{{ newsDot }}</span></button>
       <button style="{{ arcadeNavStyle }}" sc-camel-on-click="{{ goArcade }}"><span style="width:22px;text-align:center">🎮</span><span style="flex:1;text-align:left">Arcade</span></button>
@@ -564,6 +577,41 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
   </div>
 </div>
 
+
+<sc-if value="{{ cdBefore }}" hint-placeholder-val="{{ true }}">
+<div class="v2-cd v2-pop" style="{{ cdCardStyle }}">
+  <span class="v2-star" style="left:8%;top:14%"></span><span class="v2-star" style="left:22%;top:78%;animation-delay:-1.2s"></span><span class="v2-star" style="left:48%;top:10%;animation-delay:-2.1s"></span><span class="v2-star" style="left:71%;top:84%;animation-delay:-.6s"></span><span class="v2-star" style="left:90%;top:22%;animation-delay:-1.7s"></span><span class="v2-star" style="left:60%;top:46%;animation-delay:-2.6s"></span>
+  <div class="v2-cd-glow"></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <div style="min-width:0">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-300)"><span class="v2-hourglass">⏳</span> Final exam countdown</div>
+      <div style="font-family:var(--font-heading);font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.15;margin-top:6px;color:#fff">{{ cdHeadline }}</div>
+      <div style="font-size:13.5px;color:rgba(255,255,255,.78);margin-top:4px">{{ cdWhen }}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="{{ cdRing }}"><div style="width:72px;height:72px;border-radius:50%;background:#252b36;display:grid;place-items:center;text-align:center"><div><div style="font-weight:800;font-size:17px;color:#fff">{{ cdPct }}</div><div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)">of exam week</div></div></div></div></div>
+  </div>
+  <div style="position:relative;display:flex;gap:10px;margin-top:18px">
+    <div style="{{ cdTile }}"><div class="v2-cd-num" data-cd="d">{{ cdD }}</div><div class="v2-cd-lab">Days</div></div>
+    <div style="{{ cdTile }}"><div class="v2-cd-num" data-cd="h">{{ cdH }}</div><div class="v2-cd-lab">Hours</div></div>
+    <div style="{{ cdTile }}"><div class="v2-cd-num" data-cd="m">{{ cdM }}</div><div class="v2-cd-lab">Minutes</div></div>
+    <div style="{{ cdTileS }}"><div class="v2-cd-num" data-cd="s">{{ cdS }}</div><div class="v2-cd-lab">Seconds</div></div>
+  </div>
+  <div style="position:relative;margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px">
+    <span style="font-size:28px;line-height:1">{{ cdPlanIcon }}</span>
+    <div style="flex:1;min-width:200px"><div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-2-300)">{{ cdPlanLabel }}</div><div style="font-size:14.5px;font-weight:700;line-height:1.45;color:#fff;margin-top:2px">{{ cdPlanText }}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-if value="{{ cdHasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" style="padding:9px 16px" sc-camel-on-click="{{ cdGo }}">{{ cdGoLabel }}</button></sc-if>
+      <button class="btn" style="padding:9px 16px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3)" sc-camel-on-click="{{ cdCal }}">📅 Add to calendar</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ cdDuring }}" hint-placeholder-val="{{ false }}">
+<div class="v2-cd v2-pop" style="{{ cdCardStyle }}"><div class="v2-cd-glow"></div><div style="position:relative;text-align:center;padding:10px 0"><div style="font-size:54px">🍀</div><div style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:#fff;margin-top:6px">The final exam is happening now</div><div style="font-size:15px;color:rgba(255,255,255,.85);margin-top:6px">Read every question carefully. You’ve prepared for this — good luck!</div></div></div>
+</sc-if>
+<sc-if value="{{ cdAfter }}" hint-placeholder-val="{{ false }}">
+<div class="v2-cd v2-pop" style="{{ cdCardStyle }}"><div class="v2-cd-glow"></div><div style="position:relative;text-align:center;padding:10px 0"><div style="font-size:54px">🎉</div><div style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:#fff;margin-top:6px">The final exam is over — well done!</div><div style="font-size:15px;color:rgba(255,255,255,.85);margin-top:6px">Thank you for studying with the CSC213 Review Hub. Enjoy your break.</div></div></div>
+</sc-if>
 
 <div class="v2-pop" style="margin-top:18px;border-radius:22px;padding:18px 22px;background:#fff;border:1.5px solid var(--color-line);box-shadow:0 2px 10px rgba(43,52,64,.05)">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">📣</span><span style="font-weight:800;font-size:17px">What’s new</span><span style="{{ newsCountStyle }}">{{ newsCount }}</span></div><span style="font-size:12.5px;font-weight:700;color:var(--color-neutral-600)">{{ newsUpdated }}</span></div>
@@ -7815,6 +7863,7 @@ class Component extends DCLogic {
     const mq = window.matchMedia('(max-width: 880px)');
     document.addEventListener('keydown', e => this.onKey(e));
     this.makeBackground(); setTimeout(() => this.makeBackground(), 600);
+    this.startCountdown();
     if (!this.lsGet('csc213-tour', null)) this.setState({ tour: 0 });
     { const seen = this.lsGet('csc213-news', null); this.setState({ newsSeen: seen == null ? ((this.lsGet('csc213-last', null) || this.lsGet('csc213-xp', null) || this.lsGet('csc213-w1', null) || this.lsGet('csc213-w10', null)) ? '2026-11-28' : null) : seen }); this.markNewsSeen(); }
     this.setState({ cheerI: Math.floor(Math.random() * 100) });
@@ -8105,7 +8154,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const v = this.renderVals12(); const s = this.state; const z = s.quiz;
-    Object.assign(v, this.navVals(), this.homeVals(), this.arcadeVals(), this.qbVals(), this.gameVals(), this.extraVals(), this.tourVals(), this.newsVals());
+    Object.assign(v, this.navVals(), this.homeVals(), this.arcadeVals(), this.qbVals(), this.gameVals(), this.extraVals(), this.tourVals(), this.newsVals(), this.cdVals());
     v.openTips = () => this.setState({ tour: 0 });
     v.backLabel = 'Back to the lessons'; v.isQBPick = false;
     v.isHome = s.tab === 'home'; v.isArcade = s.tab === 'arcade'; v.isReviewEmpty = false;
@@ -8577,6 +8626,7 @@ class Component extends DCLogic {
   // =================== What's new (student-facing changelog; newest first) ===================
   changelog() {
     return [
+      ['2026-11-29', '⏳', 'Final exam countdown on Home — Friday 4 Dec 2026, 09:00 — with a daily study plan and an Add-to-calendar button.'],
       ['2026-11-29', '❓', 'First-visit tips — reopen them any time with the ❓ Tips button in the menu.'],
       ['2026-11-29', '📚', 'Further reading added for Weeks 10 and 12, plus Lesson / Practice / Terms / Test shortcuts on every week card.'],
       ['2026-11-29', '🏅', 'XP, levels, study streaks and 14 badges · Question of the day · Glossary of every key term · timed exam mode · keyboard shortcuts.'],
@@ -8607,6 +8657,85 @@ class Component extends DCLogic {
     };
   }
   markNewsSeen() { const latest = this.changelog()[0][0]; if (this.lsGet('csc213-news', null) !== latest) this.lsSet('csc213-news', latest); }
+
+  // =================== final-exam countdown ===================
+  // Fri 4 Dec 2026, 09:00 Bangkok time (GMT+7) = 02:00 UTC — absolute, so it is right in every time zone
+  examAt() { return Date.UTC(2026, 11, 4, 2, 0, 0); }
+  cdParts(now) {
+    const ms = this.examAt() - (now == null ? Date.now() : now);
+    const t = Math.max(0, Math.floor(ms / 1000));
+    return { ms, d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+  }
+  cdPhase(now) {
+    const p = this.cdParts(now);
+    if (p.ms <= -3 * 3600 * 1000) return 'after';
+    if (p.ms <= 0) return 'during';
+    if (p.ms <= 24 * 3600 * 1000) return 'last';
+    return 'before';
+  }
+  cdPlan(now) {
+    // study plan keyed by how many calendar days are left (Bangkok time)
+    const bkk = x => Math.floor((x + 7 * 3600 * 1000) / 86400000);
+    const left = bkk(this.examAt()) - bkk(now == null ? Date.now() : now);
+    const P = {
+      5: ['🧭', 'Weeks 1–3: foundations, feasibility, requirements and decision tables.', '01'],
+      4: ['🎭', 'Weeks 4–6: use cases, DFDs, activity diagrams, ERDs and BPMN.', '04'],
+      3: ['🏗', 'Weeks 7–8: program, input and output design, sequence diagrams and architecture.', '07'],
+      2: ['🚀', 'Weeks 10 and 12, then try one Mixed exam to find your weak spots.', '12'],
+      1: ['🎯', 'Clear your Review mistakes and do one timed Mixed exam. Then rest — sleep early!', 'all'],
+      0: ['🍀', 'Exam day! Breakfast, student ID, pens — arrive early. You’ve got this.', null]
+    };
+    if (left > 5) return ['📚', 'Plenty of time: one week per study session — start with Weeks 1–3.', '01', left];
+    return (P[left] || P[0]).concat([left]);
+  }
+  pad2(n) { return String(n).padStart(2, '0'); }
+  cdVals() {
+    const s = this.state; const now = Date.now(); const p = this.cdParts(now); const ph = this.cdPhase(now); const plan = this.cdPlan(now);
+    const urgent = ph === 'last';
+    const total = 7 * 86400 * 1000; const pct = Math.max(0, Math.min(100, Math.round(100 * (1 - p.ms / total))));
+    const tile = { flex: '1 1 70px', minWidth: '64px', textAlign: 'center', borderRadius: '18px', padding: '14px 6px 10px', background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.14)' };
+    const go = plan[2];
+    return {
+      cdBefore: ph === 'before' || ph === 'last', cdDuring: ph === 'during', cdAfter: ph === 'after',
+      cdD: String(p.d), cdH: this.pad2(p.h), cdM: this.pad2(p.m), cdS: this.pad2(p.s),
+      cdTile: tile, cdTileS: Object.assign({}, tile, { background: urgent ? 'rgba(233,95,67,.35)' : 'rgba(233,95,67,.18)', borderColor: 'rgba(241,154,126,.5)' }),
+      cdWhen: 'Friday 4 December 2026 · 09:00 (Bangkok time, GMT+7)',
+      cdHeadline: urgent ? 'Less than a day to go — final review time!' : (p.d >= 1 ? p.d + ' day' + (p.d === 1 ? '' : 's') + ' to the final exam' : 'Final exam today'),
+      cdPlanIcon: plan[0], cdPlanText: plan[1], cdPlanLabel: plan[3] === 0 ? 'Today' : (plan[3] === 1 ? 'Tomorrow is the exam — today’s plan' : 'Today’s study plan'),
+      cdHasGo: !!go, cdGoLabel: go === 'all' ? '⏱ Start a timed Mixed exam' : (go ? '▶ Practise Week ' + go : ''),
+      cdGo: () => { if (go === 'all') { this.setState({ qbTimed: true, qbLvl: 'all' }); this.startQB('all'); } else if (go) this.startQB(go); },
+      cdRing: { width: '92px', height: '92px', borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center',
+        background: 'conic-gradient(' + (urgent ? '#ff7a59' : '#e95f43') + ' ' + pct + '%, rgba(255,255,255,.12) 0)' },
+      cdPct: pct + '%', cdSide: ph === 'before' || ph === 'last' ? '⏳ Final in ' + (p.d ? p.d + 'd ' : '') + p.h + 'h ' + this.pad2(p.m) + 'm' : (ph === 'during' ? '🍀 Final exam in progress' : '🎉 Final exam done!'),
+      cdCal: () => this.downloadICS(),
+      cdCardStyle: { position: 'relative', overflow: 'hidden', marginTop: '18px', borderRadius: '26px', padding: 'clamp(20px,3vw,28px)', color: '#fff',
+        background: 'linear-gradient(135deg,#1f2633 0%,#2b2440 55%,#3a2236 100%)', boxShadow: urgent ? '0 0 0 2px rgba(255,122,89,.6), 0 16px 40px rgba(233,95,67,.35)' : '0 16px 40px rgba(43,52,64,.25)' },
+      cdSideStyle: { display: 'inline-flex', alignItems: 'center', fontSize: '11.5px', fontWeight: 800, padding: '5px 10px', borderRadius: '999px', background: urgent ? 'var(--color-accent)' : 'rgba(250,246,240,.1)', color: urgent ? '#fff' : 'var(--color-accent-300)' }
+    };
+  }
+  downloadICS() {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CSC213 Review Hub//EN', 'BEGIN:VEVENT', 'UID:csc213-final-2026@thana-dev99.github.io',
+      'DTSTAMP:20261129T000000Z', 'DTSTART:20261204T020000Z', 'SUMMARY:CSC213 Final Exam', 'DESCRIPTION:Systems Analysis & Design final exam. Good luck!',
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam tomorrow at 09:00', 'END:VALARM',
+      'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam in 2 hours', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'csc213-final-exam.ics'; document.body.appendChild(a); a.click(); a.remove(); this.toast('📅 Calendar event downloaded', 'info'); } catch (e) {}
+  }
+  startCountdown() {
+    if (this._cdT) return;
+    let lastPhase = this.cdPhase();
+    this._cdT = setInterval(() => {
+      const p = this.cdParts(); const map = { d: String(p.d), h: this.pad2(p.h), m: this.pad2(p.m), s: this.pad2(p.s) };
+      for (const k in map) for (const el of document.querySelectorAll('[data-cd="' + k + '"]')) {
+        if (el.textContent !== map[k]) { el.textContent = map[k]; el.classList.remove('v2-flip'); void el.offsetWidth; el.classList.add('v2-flip'); }
+      }
+      const side = document.querySelector('[data-cd="side"]');
+      if (side && p.ms > 0) side.textContent = '⏳ Final in ' + (p.d ? p.d + 'd ' : '') + p.h + 'h ' + this.pad2(p.m) + 'm';
+      const ph = this.cdPhase();
+      if (ph !== lastPhase) { if (ph === 'during') { this.confetti(); this.toast('🍀 Good luck on your final exam!', 'level'); } lastPhase = ph; this.setState({ cdTick: Date.now() }); }
+      else if (p.s === 0) this.setState({ cdTick: Date.now() });
+    }, 1000);
+  }
 
 }
 </script>

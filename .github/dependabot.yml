@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # keep the GitHub Actions used by the test workflow up to date (security fixes arrive as pull requests)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

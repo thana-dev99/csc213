@@ -120,3 +120,18 @@ test('glossary search finds terms and filters by week', () => {
   app.setState({ glQ: '', glWk: '12' });
   assert.ok(app.renderVals().gItems.every(t => t.wk === 'W12'));
 });
+
+test('final-exam countdown: correct target, phases and daily plan', () => {
+  const { app } = makeApp();
+  const E = app.examAt();
+  assert.equal(new Date(E).toISOString(), '2026-12-04T02:00:00.000Z', '09:00 Bangkok time = 02:00 UTC');
+  assert.deepEqual(JSON.parse(JSON.stringify(app.cdParts(E - (2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000))), { ms: (2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000, d: 2, h: 3, m: 4, s: 5 });
+  assert.equal(app.cdPhase(E - 2 * 86400000), 'before');
+  assert.equal(app.cdPhase(E - 3600000), 'last');
+  assert.equal(app.cdPhase(E + 3600000), 'during');
+  assert.equal(app.cdPhase(E + 4 * 3600000), 'after');
+  assert.equal(app.cdParts(E + 1000).d + app.cdParts(E + 1000).s, 0, 'never negative');
+  // the plan follows Bangkok calendar days: 23:30 on 3 Dec is still "1 day left", 00:30 on 4 Dec is exam day
+  assert.equal(app.cdPlan(Date.UTC(2026, 11, 3, 16, 30))[3], 1);
+  assert.equal(app.cdPlan(Date.UTC(2026, 11, 3, 17, 30))[3], 0);
+});
