@@ -8784,7 +8784,7 @@ class Component extends DCLogic {
       3: ['🗄', 'Week 10A–B: Chen and Crow’s Foot ERDs, E-R to tables, normalization, then forms & reports.', 'qb:10'],
       2: ['🧪', 'Week 10C and 12A: interface & dialogue design and usability; implementation and maintenance.', 'qb:12'],
       1: ['🎯', 'Week 12B, then one timed final-scope exam and clear Review mistakes. Practise a case study in Visual Paradigm. Sleep early!', 'qb:final'],
-      0: ['🍀', 'Exam day! Uniform on, A4 notes and pens packed, phone off — be at LX 10th floor by 08:30.', 'tab:final']
+      0: ['🍀', 'Exam day! Uniform on, student ID card, A4 notes and pens packed, phone off — be at LX 10th floor by 08:30.', 'tab:final']
     };
     if (left > 4) return ['📚', 'The final covers Lecture 9 (C4) onwards — start with the C4 Model, then Weeks 10 and 12.', 'tab:arch', left];
     return (P[left] || P[0]).concat([left]);
@@ -8819,7 +8819,7 @@ class Component extends DCLogic {
   }
   downloadICS() {
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CSC213 Review Hub//EN', 'BEGIN:VEVENT', 'UID:csc213-final-2026@thana-dev99.github.io',
-      'DTSTAMP:20261129T000000Z', 'DTSTART:20261203T020000Z', 'DTEND:20261203T050000Z', 'SUMMARY:CSC213 Final Exam', 'LOCATION:Training Room 10/3–4\\, 10th Floor\\, LX Building', 'DESCRIPTION:Arrive by 08:30 in student uniform. Bring one handwritten A4 sheet and pens. Phones off. Good luck!',
+      'DTSTAMP:20261129T000000Z', 'DTSTART:20261203T020000Z', 'DTEND:20261203T050000Z', 'SUMMARY:CSC213 Final Exam', 'LOCATION:Training Room 10/3–4\\, 10th Floor\\, LX Building', 'DESCRIPTION:Arrive by 08:30 in student uniform. Bring your student ID card\, one handwritten A4 sheet and pens. Phones off. Good luck!',
       'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam tomorrow at 09:00 — LX 10th floor', 'END:VALARM',
       'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam in 2 hours', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
@@ -8856,6 +8856,7 @@ class Component extends DCLogic {
   }
   finalChecklist() {
     return [
+      ['id', 'Student ID card'],
       ['notes', 'One A4 sheet (portrait) of my own handwritten notes, both sides'],
       ['pens', 'Pens and/or pencils'],
       ['dict', 'Paper-based dictionary (optional)'],

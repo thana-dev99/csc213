@@ -150,7 +150,7 @@ test('final exam: scope practice, readiness score and checklist', () => {
   assert.equal(app.readiness().pct, 70 + Math.round(30 * app.readiness().pracFrac), 'sections 40% + tests 30% + practice');
   app.setTab('final');
   const v = app.renderVals();
-  assert.ok(v.isFinal && v.finalChecks.length === 7);
+  assert.ok(v.isFinal && v.finalChecks.length === 8);
   v.finalChecks[0].onClick();
-  assert.equal(JSON.parse(data['csc213-final-check']).notes, true);
+  assert.equal(JSON.parse(data['csc213-final-check']).id, true);
 });
