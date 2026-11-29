@@ -521,7 +521,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
     </div>
     <div style="padding:0 22px 14px"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--color-accent-300);margin-bottom:5px">{{ sideXP }}</div><div style="height:5px;border-radius:999px;background:rgba(250,246,240,.15);overflow:hidden"><div style="{{ sideBar }}"></div></div></div>
     <nav id="w1-nav" style="{{ navStyle }}">
-      <button style="{{ homeNavStyle }}" sc-camel-on-click="{{ goHome }}"><span style="width:22px;text-align:center">⌂</span><span style="flex:1;text-align:left">Home</span></button>
+      <button style="{{ homeNavStyle }}" sc-camel-on-click="{{ goHome }}"><span style="width:22px;text-align:center">⌂</span><span style="flex:1;text-align:left">Home</span><span style="{{ newsDotStyle }}">{{ newsDot }}</span></button>
       <button style="{{ arcadeNavStyle }}" sc-camel-on-click="{{ goArcade }}"><span style="width:22px;text-align:center">🎮</span><span style="flex:1;text-align:left">Arcade</span></button>
       <button style="{{ qbNavStyle }}" sc-camel-on-click="{{ goQB }}"><span style="width:22px;text-align:center">📝</span><span style="flex:1;text-align:left">Practice questions</span></button>
       <button style="{{ glossaryNavStyle }}" sc-camel-on-click="{{ goGlossary }}"><span style="width:22px;text-align:center">📖</span><span style="flex:1;text-align:left">Glossary</span></button>
@@ -563,6 +563,15 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
     </div>
     <div style="margin-top:18px;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14px;font-weight:700;color:rgba(255,255,255,.92);cursor:pointer" sc-camel-on-click="{{ nextCheer }}">💬 {{ cheer2 }}</div>
   </div>
+</div>
+
+
+<div class="v2-pop" style="margin-top:18px;border-radius:22px;padding:18px 22px;background:#fff;border:1.5px solid var(--color-line);box-shadow:0 2px 10px rgba(43,52,64,.05)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">📣</span><span style="font-weight:800;font-size:17px">What’s new</span><span style="{{ newsCountStyle }}">{{ newsCount }}</span></div><span style="font-size:12.5px;font-weight:700;color:var(--color-neutral-600)">{{ newsUpdated }}</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+    <sc-for list="{{ newsItems }}" as="n" hint-placeholder-count="4"><div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5"><span style="font-size:18px;width:24px;text-align:center;flex-shrink:0">{{ n.icon }}</span><div style="flex:1"><span style="font-size:12px;font-weight:800;color:var(--color-accent-700)">{{ n.date }}</span><span style="{{ n.badgeStyle }}">{{ n.badge }}</span><br>{{ n.text }}</div></div></sc-for>
+  </div>
+  <button class="btn btn-ghost" style="margin-top:8px;padding:6px 12px;font-size:13px" sc-camel-on-click="{{ newsToggle }}">{{ newsToggleLabel }}</button>
 </div>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px">
@@ -7799,6 +7808,7 @@ class Component extends DCLogic {
     document.addEventListener('keydown', e => this.onKey(e));
     this.makeBackground(); setTimeout(() => this.makeBackground(), 600);
     if (!this.lsGet('csc213-tour', null)) this.setState({ tour: 0 });
+    { const seen = this.lsGet('csc213-news', null); this.setState({ newsSeen: seen == null ? ((this.lsGet('csc213-last', null) || this.lsGet('csc213-xp', null) || this.lsGet('csc213-w1', null) || this.lsGet('csc213-w10', null)) ? '2026-11-28' : null) : seen }); this.markNewsSeen(); }
     this.setState({ cheerI: Math.floor(Math.random() * 100) });
     setInterval(() => this.setState(st => ({ cheerI: (st.cheerI || 0) + 1 })), 9000);
     this.setState({ gdat: this.gData(), sound: this.lsGet('csc213-sound', false) === true, qbBest: this.lsGet('csc213-qb', {}), dark, mobile: mq.matches, fcKnown: this.lsGet('csc213-fc-known', {}), arBest: this.lsGet('csc213-arcade', {}), missedN: this.lsGet('csc213-missed', []).length });
@@ -8087,7 +8097,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const v = this.renderVals12(); const s = this.state; const z = s.quiz;
-    Object.assign(v, this.navVals(), this.homeVals(), this.arcadeVals(), this.qbVals(), this.gameVals(), this.extraVals(), this.tourVals());
+    Object.assign(v, this.navVals(), this.homeVals(), this.arcadeVals(), this.qbVals(), this.gameVals(), this.extraVals(), this.tourVals(), this.newsVals());
     v.openTips = () => this.setState({ tour: 0 });
     v.backLabel = 'Back to the lessons'; v.isQBPick = false;
     v.isHome = s.tab === 'home'; v.isArcade = s.tab === 'arcade'; v.isReviewEmpty = false;
@@ -8532,6 +8542,40 @@ class Component extends DCLogic {
       tourDots: st.map((_, k) => ({ style: { width: k === i ? '22px' : '8px', height: '8px', borderRadius: '999px', background: k === i ? 'var(--color-accent)' : 'var(--color-neutral-300)', transition: 'width .25s' } }))
     };
   }
+
+  // =================== What's new (student-facing changelog; newest first) ===================
+  changelog() {
+    return [
+      ['2026-11-29', '❓', 'First-visit tips — reopen them any time with the ❓ Tips button in the menu.'],
+      ['2026-11-29', '📚', 'Further reading added for Weeks 10 and 12, plus Lesson / Practice / Terms / Test shortcuts on every week card.'],
+      ['2026-11-29', '🏅', 'XP, levels, study streaks and 14 badges · Question of the day · Glossary of every key term · timed exam mode · keyboard shortcuts.'],
+      ['2026-11-29', '📝', 'Practice Questions — 600 new questions (60 per week, easy → hard) that never repeat until you have seen them all, plus calculation questions with fresh numbers.'],
+      ['2026-11-29', '🏠', 'New Review Hub: Home dashboard, Arcade games, Review mistakes, flashcard “Got it” tracking and dark mode.'],
+      ['2026-11-29', '🚀', 'Week 12 added — System Implementation, System Maintenance, and The New SDLC with Vibe Coding.'],
+      ['2026-10-17', '📦', 'Weeks 7, 8 and 10 added — Design; Interaction & Architecture; Database, Forms & Interface.'],
+      ['2026-09-11', '🗂', 'Week 6 added — Entity-Relationship Diagrams and BPMN.'],
+      ['2026-08-28', '🔀', 'Weeks 4 and 5 added — Use Cases, Data Flow Diagrams and Activity Diagrams.'],
+      ['2026-08-21', '🔍', 'Weeks 2 and 3 added — Feasibility, Requirements Engineering and Decision Tables.'],
+      ['2026-08-03', '🧭', 'Week 1 launched — Foundations & Planning.']
+    ];
+  }
+  fmtDate(d) { const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const p = d.split('-'); return +p[2] + ' ' + m[+p[1] - 1] + ' ' + p[0]; }
+  newsVals() {
+    const s = this.state; const log = this.changelog(); const seen = s.newsSeen;
+    const isNew = e => seen != null && e[0] > seen; const nNew = log.filter(isNew).length;
+    const shown = s.newsAll ? log : log.slice(0, 4);
+    return {
+      newsUpdated: 'Last updated ' + this.fmtDate(log[0][0]),
+      newsCount: nNew ? nNew + ' new since your last visit' : '',
+      newsCountStyle: nNew ? { fontSize: '11px', fontWeight: 800, borderRadius: '999px', padding: '3px 10px', background: 'var(--color-accent)', color: '#fff' } : { display: 'none' },
+      newsItems: shown.map(e => ({ date: this.fmtDate(e[0]), icon: e[1], text: e[2], badge: isNew(e) ? 'NEW' : '', badgeStyle: isNew(e) ? { fontSize: '10px', fontWeight: 800, borderRadius: '999px', padding: '2px 7px', background: 'var(--color-accent-100)', color: 'var(--color-accent-700)', marginLeft: '6px' } : { display: 'none' } })),
+      newsToggle: () => this.setState(st => ({ newsAll: !st.newsAll })),
+      newsToggleLabel: s.newsAll ? 'Show less ↑' : 'See all updates (' + log.length + ') ↓',
+      newsDot: nNew ? '•' : '',
+      newsDotStyle: nNew ? { color: 'var(--color-accent)', fontSize: '22px', lineHeight: 0, marginLeft: 'auto' } : { display: 'none' }
+    };
+  }
+  markNewsSeen() { const latest = this.changelog()[0][0]; if (this.lsGet('csc213-news', null) !== latest) this.lsSet('csc213-news', latest); }
 
 }
 </script>
