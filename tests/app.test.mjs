@@ -124,14 +124,33 @@ test('glossary search finds terms and filters by week', () => {
 test('final-exam countdown: correct target, phases and daily plan', () => {
   const { app } = makeApp();
   const E = app.examAt();
-  assert.equal(new Date(E).toISOString(), '2026-12-04T02:00:00.000Z', '09:00 Bangkok time = 02:00 UTC');
+  assert.equal(new Date(E).toISOString(), '2026-12-03T02:00:00.000Z', 'Thu 3 Dec 09:00 Bangkok time = 02:00 UTC');
   assert.deepEqual(JSON.parse(JSON.stringify(app.cdParts(E - (2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000))), { ms: (2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000, d: 2, h: 3, m: 4, s: 5 });
   assert.equal(app.cdPhase(E - 2 * 86400000), 'before');
   assert.equal(app.cdPhase(E - 3600000), 'last');
   assert.equal(app.cdPhase(E + 3600000), 'during');
   assert.equal(app.cdPhase(E + 4 * 3600000), 'after');
   assert.equal(app.cdParts(E + 1000).d + app.cdParts(E + 1000).s, 0, 'never negative');
-  // the plan follows Bangkok calendar days: 23:30 on 3 Dec is still "1 day left", 00:30 on 4 Dec is exam day
-  assert.equal(app.cdPlan(Date.UTC(2026, 11, 3, 16, 30))[3], 1);
-  assert.equal(app.cdPlan(Date.UTC(2026, 11, 3, 17, 30))[3], 0);
+  // the plan follows Bangkok calendar days: 23:30 on 2 Dec is still "1 day left", 00:30 on 3 Dec is exam day
+  assert.equal(app.cdPlan(Date.UTC(2026, 11, 2, 16, 30))[3], 1);
+  assert.equal(app.cdPlan(Date.UTC(2026, 11, 2, 17, 30))[3], 0);
+  assert.equal(app.cdPhase(E + 2.9 * 3600000), 'during', 'exam lasts 3 hours');
+});
+
+test('final exam: scope practice, readiness score and checklist', () => {
+  const { app, data } = makeApp();
+  app.startQB('final');
+  assert.equal(app.QBSEL.length, 30);
+  assert.ok(app.QBSEL.every(q => q.wk === '10' || q.wk === '12' || (q.wk === '08' && /\bC4\b/.test(q.prompt + q.expl))), 'only Lecture 9 (C4) onwards');
+  assert.equal(app.readiness().pct, 0, 'drawing questions alone must not count as practice');
+  app.mark(true);
+  assert.equal(app.readiness().pracFrac, 1 / 60, 'answering one final-scope question counts');
+  for (const k of app.finalSections()) app.markDone(k);
+  app.setState({ best10: 80, best12: 75 });
+  assert.equal(app.readiness().pct, 70 + Math.round(30 * app.readiness().pracFrac), 'sections 40% + tests 30% + practice');
+  app.setTab('final');
+  const v = app.renderVals();
+  assert.ok(v.isFinal && v.finalChecks.length === 7);
+  v.finalChecks[0].onClick();
+  assert.equal(JSON.parse(data['csc213-final-check']).notes, true);
 });

@@ -514,6 +514,20 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
 .v2-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; opacity: .2; animation: v2-tw 3.2s ease-in-out infinite; pointer-events: none; }
 @keyframes v2-tw { 50% { opacity: .9; transform: scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .v2-cd-glow, .v2-flip, .v2-hourglass, .v2-star { animation: none !important; } }
+
+/* final exam page */
+.v2-fact { background: #fff; border: 1.5px solid var(--color-line); border-radius: 18px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(43,52,64,.05); }
+.v2-fact-ico { font-size: 26px; line-height: 1; }
+.v2-fact-lab { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-600); margin-top: 8px; }
+.v2-fact-val { font-family: var(--font-heading); font-weight: 800; font-size: 19px; margin-top: 2px; }
+.v2-fact-sub { font-size: 13px; color: var(--color-neutral-600); margin-top: 2px; }
+.v2-part { display: flex; gap: 12px; align-items: center; background: #fff; border: 1.5px solid var(--color-line); border-radius: 18px; padding: 14px 16px; }
+.v2-part-n { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(135deg, #e95f43, #f19a4a); }
+.v2-part-t { font-weight: 800; font-size: 15.5px; }
+.v2-part-d { font-size: 13px; color: var(--color-neutral-600); margin-top: 2px; }
+.v2-scope { border: 1.5px solid var(--color-line); background: #fff; color: var(--color-text); border-radius: 999px; padding: 9px 14px; font: 800 13.5px/1 var(--font-body); cursor: pointer; transition: transform .1s, background .15s; }
+.v2-scope:hover { background: var(--color-accent-100); transform: translateY(-1px); }
+html[data-theme="dark"] .v2-fact, html[data-theme="dark"] .v2-part, html[data-theme="dark"] .v2-scope { background: #1d2127; }
 </style>
 </helmet>
 <div style="font-family:var(--font-body);color:var(--color-text);min-height:100vh;background:var(--color-bg)">
@@ -534,6 +548,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
     <div style="padding:0 22px 14px"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--color-accent-300);margin-bottom:5px">{{ sideXP }}</div><div style="height:5px;border-radius:999px;background:rgba(250,246,240,.15);overflow:hidden"><div style="{{ sideBar }}"></div></div><div style="margin-top:10px"><span data-cd="side" style="{{ cdSideStyle }}">{{ cdSide }}</span></div></div>
     <nav id="w1-nav" style="{{ navStyle }}">
       <button style="{{ homeNavStyle }}" sc-camel-on-click="{{ goHome }}"><span style="width:22px;text-align:center">⌂</span><span style="flex:1;text-align:left">Home</span><span style="{{ newsDotStyle }}">{{ newsDot }}</span></button>
+      <button style="{{ finalNavStyle }}" sc-camel-on-click="{{ goFinal }}"><span style="width:22px;text-align:center">📋</span><span style="flex:1;text-align:left">Final exam info</span></button>
       <button style="{{ arcadeNavStyle }}" sc-camel-on-click="{{ goArcade }}"><span style="width:22px;text-align:center">🎮</span><span style="flex:1;text-align:left">Arcade</span></button>
       <button style="{{ qbNavStyle }}" sc-camel-on-click="{{ goQB }}"><span style="width:22px;text-align:center">📝</span><span style="flex:1;text-align:left">Practice questions</span></button>
       <button style="{{ glossaryNavStyle }}" sc-camel-on-click="{{ goGlossary }}"><span style="width:22px;text-align:center">📖</span><span style="flex:1;text-align:left">Glossary</span></button>
@@ -587,8 +602,9 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
       <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-300)"><span class="v2-hourglass">⏳</span> Final exam countdown</div>
       <div style="font-family:var(--font-heading);font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.15;margin-top:6px;color:#fff">{{ cdHeadline }}</div>
       <div style="font-size:13.5px;color:rgba(255,255,255,.78);margin-top:4px">{{ cdWhen }}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:4px">{{ readyNote }}</div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px"><div style="{{ cdRing }}"><div style="width:72px;height:72px;border-radius:50%;background:#252b36;display:grid;place-items:center;text-align:center"><div><div style="font-weight:800;font-size:17px;color:#fff">{{ cdPct }}</div><div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)">of exam week</div></div></div></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="{{ cdRing2 }}" title="{{ readyNote }}"><div style="width:72px;height:72px;border-radius:50%;background:#252b36;display:grid;place-items:center;text-align:center"><div><div style="font-weight:800;font-size:18px;color:#fff">{{ readyPct }}</div><div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65)">Your<br>readiness</div></div></div></div></div>
   </div>
   <div style="position:relative;display:flex;gap:10px;margin-top:18px">
     <div style="{{ cdTile }}"><div class="v2-cd-num" data-cd="d">{{ cdD }}</div><div class="v2-cd-lab">Days</div></div>
@@ -602,6 +618,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <sc-if value="{{ cdHasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" style="padding:9px 16px" sc-camel-on-click="{{ cdGo }}">{{ cdGoLabel }}</button></sc-if>
       <button class="btn" style="padding:9px 16px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3)" sc-camel-on-click="{{ cdCal }}">📅 Add to calendar</button>
+      <button class="btn" style="padding:9px 16px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3)" sc-camel-on-click="{{ goFinalInfo }}">📋 Exam info</button>
     </div>
   </div>
 </div>
@@ -758,6 +775,9 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
   <div class="v2-card" style="margin-top:16px;border-radius:22px;padding:22px 24px;background:linear-gradient(135deg,#2b3440,#7a3a2c);color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(43,52,64,.2)" sc-camel-on-click="{{ qbAllStart }}">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-300)">Whole semester</div><div style="font-family:var(--font-heading);font-weight:800;font-size:24px;margin-top:4px">Mixed exam — all weeks</div><div style="font-size:14px;color:rgba(255,255,255,.82);margin-top:4px">{{ qbAllDesc }}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:800;color:var(--color-accent-300)">{{ qbAllBest }}</div><div class="btn btn-primary" style="margin-top:8px">Start →</div></div></div>
   </div>
+  <div class="v2-card" style="margin-top:16px;border-radius:22px;padding:22px 24px;background:linear-gradient(135deg,#1d6b61,#2f9c8e);color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(47,156,142,.25)" sc-camel-on-click="{{ qbFinalStart }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#cdeae6">🎯 Final exam scope · Lecture 9 onwards</div><div style="font-family:var(--font-heading);font-weight:800;font-size:24px;margin-top:4px">Final-exam practice</div><div style="font-size:14px;color:rgba(255,255,255,.88);margin-top:4px">{{ qbFinalDesc }}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:800;color:#cdeae6">{{ qbFinalBest }}</div><div class="btn" style="margin-top:8px;background:#fff;color:#1d6b61">Start →</div></div></div>
+  </div>
   <h2 style="margin:26px 0 12px;font-size:20px">By week</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px">
     <sc-for list="{{ qbWeeks }}" as="c" hint-placeholder-count="6">
@@ -797,6 +817,83 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
   </div>
 </div>
 </sc-if>
+<sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}"><section data-screen-label="Final exam">
+  <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-accent)">CSC213 · Final examination</div>
+  <h1 style="margin:6px 0 10px;font-size:clamp(30px,4.8vw,46px);line-height:1.05">Final Exam — what you need to know 📋</h1>
+  <p style="margin:0 0 18px;max-width:68ch;line-height:1.55;font-size:16px">Everything about the final in one place: when and where, what to bring, how the paper is structured, what it covers, and the rules. Tick off the checklist at the bottom as you get ready.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <div class="v2-fact"><div class="v2-fact-ico">📅</div><div class="v2-fact-lab">Date &amp; time</div><div class="v2-fact-val">Thursday 3 December 2026</div><div class="v2-fact-sub">09:00 AM – 12:00 PM (Bangkok time)</div></div>
+    <div class="v2-fact"><div class="v2-fact-ico">📍</div><div class="v2-fact-lab">Venue</div><div class="v2-fact-val">Training Room 10/3–4</div><div class="v2-fact-sub">10th Floor, LX Building</div></div>
+    <div class="v2-fact"><div class="v2-fact-ico">⏱</div><div class="v2-fact-lab">Duration</div><div class="v2-fact-val">3 hours</div><div class="v2-fact-sub">No scheduled break</div></div>
+    <div class="v2-fact"><div class="v2-fact-ico">🏆</div><div class="v2-fact-lab">Weight</div><div class="v2-fact-val">40 points</div><div class="v2-fact-sub">Toward your final grade</div></div>
+    <div class="v2-fact"><div class="v2-fact-ico">👔</div><div class="v2-fact-lab">Dress code</div><div class="v2-fact-val">Student uniform</div><div class="v2-fact-sub">Required for the examination</div></div>
+    <div class="v2-fact"><div class="v2-fact-ico">🕗</div><div class="v2-fact-lab">Arrive</div><div class="v2-fact-val">By 08:30</div><div class="v2-fact-sub">At least 30 minutes before the start</div></div>
+  </div>
+
+  <div class="hr" style="margin:28px 0"></div><h2 style="margin:0 0 6px;font-size:22px">How the paper is structured</h2>
+  <p style="margin:0 0 14px;font-size:14px;color:var(--color-neutral-700)">Four parts. All answers are completed through the <strong>CSCMS</strong> system.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+    <div class="v2-part"><div class="v2-part-n">1</div><div><div class="v2-part-t">Multiple choice</div><div class="v2-part-d">20 questions · one single answer each</div></div></div>
+    <div class="v2-part"><div class="v2-part-n">2</div><div><div class="v2-part-t">True / False</div><div class="v2-part-d">10 questions</div></div></div>
+    <div class="v2-part"><div class="v2-part-n">3</div><div><div class="v2-part-t">Essay</div><div class="v2-part-d">3 questions</div></div></div>
+    <div class="v2-part"><div class="v2-part-n">4</div><div><div class="v2-part-t">Case study</div><div class="v2-part-d">6 questions · Visual Paradigm allowed for this part only</div></div></div>
+  </div>
+
+  <div class="hr" style="margin:28px 0"></div><h2 style="margin:0 0 6px;font-size:22px">What the exam covers</h2>
+  <p style="margin:0 0 14px;font-size:14px;color:var(--color-neutral-700)">Lecture #9 (C4 Model) onwards. Tap a topic to review it.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <button class="v2-scope" sc-camel-on-click="{{ goC4 }}">🏗 C4 Model (Lecture 9)</button>
+    <button class="v2-scope" sc-camel-on-click="{{ goDb }}">🗄 Designing Databases</button>
+    <button class="v2-scope" sc-camel-on-click="{{ goForms }}">🧾 Forms &amp; Reports</button>
+    <button class="v2-scope" sc-camel-on-click="{{ goUi }}">🖥 Interface &amp; Dialogues</button>
+    <button class="v2-scope" sc-camel-on-click="{{ goImpl }}">🧪 System Implementation</button>
+    <button class="v2-scope" sc-camel-on-click="{{ goMaint }}">🛠 System Maintenance</button>
+    <button class="v2-scope" sc-camel-on-click="{{ goVibe }}">🤖 The New SDLC with Vibe Coding</button>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary" sc-camel-on-click="{{ finalPracticeStart }}">📝 Practise the final-exam scope</button><span style="font-size:13px;color:var(--color-neutral-600)">Your readiness: <strong>{{ readyPct }}</strong> · {{ readyNote }}</span></div>
+
+  <div class="hr" style="margin:28px 0"></div><h2 style="margin:0 0 12px;font-size:22px">Allowed and not allowed</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <div style="border-radius:18px;padding:18px 20px;background:#f6ffed;border:1.5px solid #b7eb8f"><div style="font-weight:800;font-size:16px;color:#389e0d;margin-bottom:8px">✓ Allowed</div>
+      <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.65">
+        <li><strong>One A4 sheet</strong>, portrait, with your <strong>own handwritten notes on both sides</strong> — leave it at your station when you finish. (Otherwise this is a closed-book exam.)</li>
+        <li>Pens and/or pencils.</li>
+        <li>A paper-based dictionary.</li>
+        <li><strong>Visual Paradigm</strong> (offline or online) — for the <strong>case study only</strong>.</li>
+        <li>Restroom visits — but tell the instructor or proctor <strong>each time</strong> before leaving the room.</li>
+      </ul></div>
+    <div style="border-radius:18px;padding:18px 20px;background:#fff2f0;border:1.5px solid #ffccc7"><div style="font-weight:800;font-size:16px;color:#cf1322;margin-bottom:8px">✗ Not allowed</div>
+      <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.65">
+        <li>Cellphones — turn off and put away. <strong>No electronic devices</strong> during the exam.</li>
+        <li>Internet access.</li>
+        <li>Communicating with anyone other than a proctor — for any reason, in any language, in any manner.</li>
+        <li>Sharing anything during the exam.</li>
+        <li>Signing in to Visual Paradigm (offline or online) — please don’t try to log in.</li>
+      </ul></div>
+  </div>
+  <div style="margin-top:12px;border-radius:16px;padding:14px 16px;background:var(--color-accent-2-100);border:1.5px solid var(--color-accent-2-200);font-size:14px;line-height:1.55"><strong>💡 Visual Paradigm tip:</strong> the offline version is recommended to avoid internet connectivity problems during the exam. You do not need to sign in.</div>
+
+  <div class="hr" style="margin:28px 0"></div><h2 style="margin:0 0 12px;font-size:22px">Academic integrity</h2>
+  <div style="border-radius:18px;padding:18px 22px;background:var(--color-text);color:#fff">
+    <p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.92)">By taking this exam, you pledge that it is your own work and that you have neither given nor received inappropriate help. <strong>Do not take the exam if you do not agree.</strong> Academic misconduct will not be tolerated — act with honour and integrity.</p>
+    <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.85)">
+      <li>Keep your eyes on your own work, and do your best to stop anyone else from seeing it.</li>
+      <li>Follow the instructions given by the proctor(s).</li>
+      <li>Stop all writing when told to stop — not stopping is academic misconduct.</li>
+      <li>Come very well-prepared.</li>
+    </ul>
+  </div>
+
+  <div class="hr" style="margin:28px 0"></div>
+  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:22px">🎒 Exam-day checklist</h2><span style="font-size:13px;font-weight:800;color:var(--color-accent-2-700)">{{ finalCheckCount }}</span></div>
+  <div style="height:8px;border-radius:999px;background:var(--color-neutral-200);overflow:hidden;margin:10px 0 12px"><div style="{{ finalCheckBar }}"></div></div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{ finalChecks }}" as="c" hint-placeholder-count="5"><button style="{{ c.style }}" sc-camel-on-click="{{ c.onClick }}"><span style="{{ c.boxStyle }}">{{ c.mark }}</span><span>{{ c.label }}</span></button></sc-for>
+  </div>
+
+  <div class="v2-pop" style="margin-top:28px;text-align:center;border-radius:22px;padding:24px;background:linear-gradient(135deg,#2b3440,#7a3a2c);color:#fff"><div style="font-size:40px">🍀</div><div style="font-family:var(--font-heading);font-weight:800;font-size:24px;margin-top:4px">Best of luck — and may the Force be with you!</div></div>
+</section></sc-if>
 
 
   <sc-if value="{{ isCh1 }}" hint-placeholder-val="{{ true }}">
@@ -7900,7 +7997,7 @@ class Component extends DCLogic {
     }
     if (t === 'qbank') { this.setState({ tab: 'qbank', menuOpen: false, quiz: Object.assign({}, this.state.quiz, { bank: 'qb', mode: 'start', idx: 0, score: 0, missed: [], order: null, answered: false }) }); window.scrollTo(0, 0); return; }
     this.stopExam();
-    if (t === 'arcade' || t === 'home' || t === 'glossary') { this.setState({ tab: t, menuOpen: false, ar: Object.assign({}, this.state.ar, { mode: 'menu' }) }); window.scrollTo(0, 0); return; }
+    if (t === 'arcade' || t === 'home' || t === 'glossary' || t === 'final') { this.setState({ tab: t, menuOpen: false, ar: Object.assign({}, this.state.ar, { mode: 'menu' }) }); window.scrollTo(0, 0); return; }
     this.setTab0(t);
     const wk = this.weekOfTab(t);
     this.setState(s => ({ menuOpen: false, openWeeks: wk >= 0 ? Object.assign({}, s.openWeeks, { [wk]: true }) : s.openWeeks }));
@@ -8154,18 +8251,19 @@ class Component extends DCLogic {
   }
   renderVals() {
     const v = this.renderVals12(); const s = this.state; const z = s.quiz;
-    Object.assign(v, this.navVals(), this.homeVals(), this.arcadeVals(), this.qbVals(), this.gameVals(), this.extraVals(), this.tourVals(), this.newsVals(), this.cdVals());
+    Object.assign(v, this.navVals(), this.homeVals(), this.arcadeVals(), this.qbVals(), this.gameVals(), this.extraVals(), this.tourVals(), this.newsVals(), this.cdVals(), this.finalVals());
     v.openTips = () => this.setState({ tour: 0 });
     v.backLabel = 'Back to the lessons'; v.isQBPick = false;
     v.isHome = s.tab === 'home'; v.isArcade = s.tab === 'arcade'; v.isReviewEmpty = false;
     if (s.tab === 'home') { v.weekTitle = 'CSC213'; v.weekSub = 'Review Hub'; }
     if (s.tab === 'arcade') { v.weekTitle = 'Arcade'; v.weekSub = 'Practice games'; }
     if (s.tab === 'glossary') { v.weekTitle = 'Glossary'; v.weekSub = 'All key terms'; }
+    if (s.tab === 'final') { v.weekTitle = 'Final exam'; v.weekSub = 'Thu 3 Dec · 09:00'; }
     v.glossaryNavStyle = Object.assign({}, v.homeNavStyle, { borderLeft: s.tab === 'glossary' ? '4px solid var(--color-accent)' : '4px solid transparent', background: s.tab === 'glossary' ? 'rgba(250,246,240,.1)' : 'none', color: s.tab === 'glossary' ? 'var(--color-bg)' : 'var(--color-neutral-400)' });
     if (s.tab === 'qbank') {
       v.weekTitle = 'Practice'; v.weekSub = 'Question bank';
       v.isQBPick = z.mode === 'start'; v.isTest = !v.isQBPick;
-      const wk = s.qbWk === 'all' ? 'All weeks' : 'Week ' + s.qbWk; const lv = { all: '', E: ' · Easy', M: ' · Medium', H: ' · Hard' }[s.qbLvl];
+      const wk = s.qbWk === 'all' ? 'All weeks' : (s.qbWk === 'final' ? 'Final-exam scope' : 'Week ' + s.qbWk); const lv = { all: '', E: ' · Easy', M: ' · Medium', H: ' · Hard' }[s.qbLvl];
       v.quizTitle = wk + ' practice' + lv; v.backLabel = 'Back to Practice Questions'; v.goCh1 = () => this.setTab('qbank');
       const q = this.qList()[z.idx];
       if (q && z.mode === 'q') v.qKind = ({ E: '🟢 Easy', M: '🟡 Medium', H: '🔴 Hard' })[q.lvl] + ' · ' + v.qKind + (q.gen ? ' · 🎲 new numbers' : '');
@@ -8252,13 +8350,14 @@ class Component extends DCLogic {
     const s = this.state; const lv = s.qbLvl; const rank = { E: 0, M: 1, H: 2 };
     const seen = Object.assign({}, this.lsGet('csc213-qb-seen', {}));
     const levels = lv === 'all' ? ['E', 'M', 'H'] : [lv];
-    const per = wk === 'all' ? (lv === 'all' ? 10 : 20) : (lv === 'all' ? 5 : 10);
+    const per = wk === 'all' || wk === 'final' ? (lv === 'all' ? 10 : 20) : (lv === 'all' ? 5 : 10);
     let out = [];
     for (const L of levels) {
-      const pool = this.QB.filter(q => (wk === 'all' || q.wk === wk) && q.lvl === L);
-      const gens = this.QGEN.filter(g => (wk === 'all' || g[1] === wk) && g[2] === L);
+      const inWk = q => wk === 'all' || q.wk === wk || (wk === 'final' && this.isFinalScope(q));
+      const pool = this.QB.filter(q => inWk(q) && q.lvl === L);
+      const gens = this.QGEN.filter(g => (wk === 'all' || g[1] === wk || (wk === 'final' && (g[1] === '10' || g[1] === '12'))) && g[2] === L);
       // one generated (fresh-numbers) question per level slot when this week has a generator
-      const nGen = gens.length ? (wk === 'all' ? Math.min(2, gens.length) : 1) : 0;
+      const nGen = gens.length ? (wk === 'all' || wk === 'final' ? Math.min(2, gens.length) : 1) : 0;
       const picked = this.qbPick(pool, per - nGen, seen);
       for (const g of this.shuffle(gens).slice(0, nGen)) picked.push(this.genQ(g[0], Math.floor(Math.random() * 1e9)));
       out.push(...picked);
@@ -8294,7 +8393,8 @@ class Component extends DCLogic {
       qbResetSeen: () => { this.lsSet('csc213-qb-seen', {}); this.setState({ qbSeenN: 0 }); },
       qbLevelBtns: lvls.map(l => ({ label: l[1], style: chip(s.qbLvl === l[0]), onClick: () => this.setState({ qbLvl: l[0] }) })),
       qbOrderBtns: [['prog', 'Easy → Hard'], ['mix', 'Shuffled']].map(o => ({ label: o[1], style: chip(s.qbOrder === o[0]), onClick: () => this.setState({ qbOrder: o[0] }) })),
-      qbAllStart: () => this.startQB('all'),
+      qbAllStart: () => this.startQB('all'), qbFinalStart: () => this.startQB('final'),
+      qbFinalBest: bestLabel('final' + sfx) || 'Not taken yet', qbFinalDesc: (s.qbLvl === 'all' ? '30 questions — 10 easy, 10 medium, 10 hard' : '20 ' + { E: 'easy', M: 'medium', H: 'hard' }[s.qbLvl] + ' questions') + ' from the C4 Model, Week 10 and Week 12 only.',
       qbAllDesc: (s.qbLvl === 'all' ? '30 questions from every week — 10 easy, 10 medium, 10 hard' : '20 ' + { E: 'easy', M: 'medium', H: 'hard' }[s.qbLvl] + ' questions from every week') + ', unseen questions first.',
       qbAllBest: bestLabel('all' + sfx) || 'Not taken yet',
       qbWeeks: this.WEEKS.map(w => {
@@ -8391,6 +8491,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   onAnswer(correct, bank, q) {
+    if (q && q.id && !q.gen && this.isFinalScope(q)) { const a = Object.assign({}, this.lsGet('csc213-final-answered', {})); if (!a[q.id]) { a[q.id] = 1; this.lsSet('csc213-final-answered', a); } }
     this.sound(correct ? 'good' : 'bad');
     const st = {}; if (bank === 'qb') st.qb = 1; if (bank === 'rev' && correct) st.cleared = 1;
     if (correct) this.gainXP(bank === 'rev' ? 15 : 10, false, st); else if (st.qb) this.gainXP(0, true, st);
@@ -8446,7 +8547,7 @@ class Component extends DCLogic {
   doBackupCopy() { try { navigator.clipboard.writeText(this.backupCode()).then(() => this.toast('📋 Backup code copied', 'info')); } catch (e) { this.toast('Copy failed — use Download instead', 'info'); } }
   restoreParse(code) {
     // a backup may come from anywhere: accept only known keys, sane sizes and valid JSON values
-    const ALLOWED = /^csc213-(w1|w10|w12|xp|missed|fc-known|arcade|qb|qb-seen|dq|last|theme|sound|tour|news)$/;
+    const ALLOWED = /^csc213-(w1|w10|w12|xp|missed|fc-known|arcade|qb|qb-seen|dq|last|theme|sound|tour|news|final-check|final-answered)$/;
     if (typeof code !== 'string' || code.length > 2000000) throw new Error('size');
     const o = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('shape');
@@ -8600,7 +8701,7 @@ class Component extends DCLogic {
   // =================== first-visit tips ===================
   tourSteps() {
     return [
-      ['👋', 'Welcome to the CSC213 Review Hub', 'Every week of the course lives in the menu on the left. Each week has lessons, flashcards and a post-test. On the Home page, tap a week card — or use its 📘 Lesson, 📝 Practice, 📖 Terms and 🎯 Test buttons.', 'New this week: Week 12 — Implementation, Maintenance & the New SDLC.'],
+      ['👋', 'Welcome to the CSC213 Review Hub', 'Every week of the course lives in the menu on the left. Each week has lessons, flashcards and a post-test. On the Home page, tap a week card — or use its 📘 Lesson, 📝 Practice, 📖 Terms and 🎯 Test buttons.', 'Final exam: Thursday 3 Dec, 09:00 — see 📋 Final exam info in the menu.'],
       ['📝', 'Practise and review', 'Practice Questions has 60 questions per week, from easy to hard. Each attempt picks questions you haven’t seen yet. Every question you get wrong — in practice or in a post-test — is saved to Review mistakes automatically.', 'Before an exam: do a Practice set, then clear your Review mistakes.'],
       ['⭐', 'Earn XP, streaks and badges', 'Correct answers, finished sections and passed tests give you XP and level you up. Study on consecutive days to build a 🔥 streak, and unlock 14 badges. There is a new Question of the day on the Home page every day.', 'The Arcade has 60-second speed rounds and scenario games for a quick warm-up.'],
       ['💾', 'Your progress stays on this device', 'Your sections, scores, XP and flashcards are saved in this browser only. If you switch between a phone and a computer, use Download backup at the bottom of the Home page, then Restore on the other device.', 'Press ? any time to see the keyboard shortcuts (1–4 to answer, Enter for next, F to flip a card).']
@@ -8626,7 +8727,8 @@ class Component extends DCLogic {
   // =================== What's new (student-facing changelog; newest first) ===================
   changelog() {
     return [
-      ['2026-11-29', '⏳', 'Final exam countdown on Home — Friday 4 Dec 2026, 09:00 — with a daily study plan and an Add-to-calendar button.'],
+      ['2026-11-29', '📋', 'Final exam info page — date, venue, rules, paper structure and an exam-day checklist — plus a “Your readiness” score and final-scope practice.'],
+      ['2026-11-29', '⏳', 'Final exam countdown on Home — Thursday 3 Dec 2026, 09:00 — with a daily study plan and an Add-to-calendar button.'],
       ['2026-11-29', '❓', 'First-visit tips — reopen them any time with the ❓ Tips button in the menu.'],
       ['2026-11-29', '📚', 'Further reading added for Weeks 10 and 12, plus Lesson / Practice / Terms / Test shortcuts on every week card.'],
       ['2026-11-29', '🏅', 'XP, levels, study streaks and 14 badges · Question of the day · Glossary of every key term · timed exam mode · keyboard shortcuts.'],
@@ -8659,8 +8761,8 @@ class Component extends DCLogic {
   markNewsSeen() { const latest = this.changelog()[0][0]; if (this.lsGet('csc213-news', null) !== latest) this.lsSet('csc213-news', latest); }
 
   // =================== final-exam countdown ===================
-  // Fri 4 Dec 2026, 09:00 Bangkok time (GMT+7) = 02:00 UTC — absolute, so it is right in every time zone
-  examAt() { return Date.UTC(2026, 11, 4, 2, 0, 0); }
+  // Thu 3 Dec 2026, 09:00–12:00 Bangkok time (GMT+7) = 02:00–05:00 UTC — absolute, so it is right in every time zone
+  examAt() { return Date.UTC(2026, 11, 3, 2, 0, 0); }
   cdParts(now) {
     const ms = this.examAt() - (now == null ? Date.now() : now);
     const t = Math.max(0, Math.floor(ms / 1000));
@@ -8674,18 +8776,17 @@ class Component extends DCLogic {
     return 'before';
   }
   cdPlan(now) {
-    // study plan keyed by how many calendar days are left (Bangkok time)
+    // the exam covers Lecture #9 (C4 Model) onwards; plan keyed by Bangkok calendar days left
     const bkk = x => Math.floor((x + 7 * 3600 * 1000) / 86400000);
     const left = bkk(this.examAt()) - bkk(now == null ? Date.now() : now);
     const P = {
-      5: ['🧭', 'Weeks 1–3: foundations, feasibility, requirements and decision tables.', '01'],
-      4: ['🎭', 'Weeks 4–6: use cases, DFDs, activity diagrams, ERDs and BPMN.', '04'],
-      3: ['🏗', 'Weeks 7–8: program, input and output design, sequence diagrams and architecture.', '07'],
-      2: ['🚀', 'Weeks 10 and 12, then try one Mixed exam to find your weak spots.', '12'],
-      1: ['🎯', 'Clear your Review mistakes and do one timed Mixed exam. Then rest — sleep early!', 'all'],
-      0: ['🍀', 'Exam day! Breakfast, student ID, pens — arrive early. You’ve got this.', null]
+      4: ['🏗', 'C4 Model (Lecture 9): the four zoom levels, notation rules and the supporting diagrams.', 'tab:arch'],
+      3: ['🗄', 'Week 10A–B: Chen and Crow’s Foot ERDs, E-R to tables, normalization, then forms & reports.', 'qb:10'],
+      2: ['🧪', 'Week 10C and 12A: interface & dialogue design and usability; implementation and maintenance.', 'qb:12'],
+      1: ['🎯', 'Week 12B, then one timed final-scope exam and clear Review mistakes. Practise a case study in Visual Paradigm. Sleep early!', 'qb:final'],
+      0: ['🍀', 'Exam day! Uniform on, A4 notes and pens packed, phone off — be at LX 10th floor by 08:30.', 'tab:final']
     };
-    if (left > 5) return ['📚', 'Plenty of time: one week per study session — start with Weeks 1–3.', '01', left];
+    if (left > 4) return ['📚', 'The final covers Lecture 9 (C4) onwards — start with the C4 Model, then Weeks 10 and 12.', 'tab:arch', left];
     return (P[left] || P[0]).concat([left]);
   }
   pad2(n) { return String(n).padStart(2, '0'); }
@@ -8694,16 +8795,19 @@ class Component extends DCLogic {
     const urgent = ph === 'last';
     const total = 7 * 86400 * 1000; const pct = Math.max(0, Math.min(100, Math.round(100 * (1 - p.ms / total))));
     const tile = { flex: '1 1 70px', minWidth: '64px', textAlign: 'center', borderRadius: '18px', padding: '14px 6px 10px', background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.14)' };
-    const go = plan[2];
+    const go = plan[2] || ''; const [gk, gv] = go.split(':'); const r = this.readiness();
     return {
       cdBefore: ph === 'before' || ph === 'last', cdDuring: ph === 'during', cdAfter: ph === 'after',
       cdD: String(p.d), cdH: this.pad2(p.h), cdM: this.pad2(p.m), cdS: this.pad2(p.s),
       cdTile: tile, cdTileS: Object.assign({}, tile, { background: urgent ? 'rgba(233,95,67,.35)' : 'rgba(233,95,67,.18)', borderColor: 'rgba(241,154,126,.5)' }),
-      cdWhen: 'Friday 4 December 2026 · 09:00 (Bangkok time, GMT+7)',
+      cdWhen: 'Thursday 3 December 2026 · 09:00–12:00 (Bangkok time) · Training Room 10/3–4, 10th floor, LX Building',
+      readyPct: r.pct + '%', readyNote: 'Your readiness: sections ' + Math.round(100 * r.secFrac) + '% · post-tests passed ' + Math.round(100 * r.testFrac) + '% · final-scope practice ' + Math.round(100 * r.pracFrac) + '%',
+      cdRing2: { width: '92px', height: '92px', borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center', background: 'conic-gradient(' + (r.pct >= 70 ? '#2f9c8e' : '#e95f43') + ' ' + r.pct + '%, rgba(255,255,255,.12) 0)' },
       cdHeadline: urgent ? 'Less than a day to go — final review time!' : (p.d >= 1 ? p.d + ' day' + (p.d === 1 ? '' : 's') + ' to the final exam' : 'Final exam today'),
       cdPlanIcon: plan[0], cdPlanText: plan[1], cdPlanLabel: plan[3] === 0 ? 'Today' : (plan[3] === 1 ? 'Tomorrow is the exam — today’s plan' : 'Today’s study plan'),
-      cdHasGo: !!go, cdGoLabel: go === 'all' ? '⏱ Start a timed Mixed exam' : (go ? '▶ Practise Week ' + go : ''),
-      cdGo: () => { if (go === 'all') { this.setState({ qbTimed: true, qbLvl: 'all' }); this.startQB('all'); } else if (go) this.startQB(go); },
+      cdHasGo: !!go, cdGoLabel: gk === 'tab' ? (gv === 'final' ? '📋 Exam-day checklist' : '📘 Open the C4 Model lesson') : (gv === 'final' ? '⏱ Timed final-scope exam' : '📝 Practise Week ' + gv),
+      cdGo: () => { if (gk === 'tab') this.setTab(gv); else if (gv === 'final') { this.setState({ qbTimed: true, qbLvl: 'all' }); this.startQB('final'); } else if (gv) this.startQB(gv); },
+      goFinalInfo: () => this.setTab('final'),
       cdRing: { width: '92px', height: '92px', borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center',
         background: 'conic-gradient(' + (urgent ? '#ff7a59' : '#e95f43') + ' ' + pct + '%, rgba(255,255,255,.12) 0)' },
       cdPct: pct + '%', cdSide: ph === 'before' || ph === 'last' ? '⏳ Final in ' + (p.d ? p.d + 'd ' : '') + p.h + 'h ' + this.pad2(p.m) + 'm' : (ph === 'during' ? '🍀 Final exam in progress' : '🎉 Final exam done!'),
@@ -8715,8 +8819,8 @@ class Component extends DCLogic {
   }
   downloadICS() {
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CSC213 Review Hub//EN', 'BEGIN:VEVENT', 'UID:csc213-final-2026@thana-dev99.github.io',
-      'DTSTAMP:20261129T000000Z', 'DTSTART:20261204T020000Z', 'SUMMARY:CSC213 Final Exam', 'DESCRIPTION:Systems Analysis & Design final exam. Good luck!',
-      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam tomorrow at 09:00', 'END:VALARM',
+      'DTSTAMP:20261129T000000Z', 'DTSTART:20261203T020000Z', 'DTEND:20261203T050000Z', 'SUMMARY:CSC213 Final Exam', 'LOCATION:Training Room 10/3–4\\, 10th Floor\\, LX Building', 'DESCRIPTION:Arrive by 08:30 in student uniform. Bring one handwritten A4 sheet and pens. Phones off. Good luck!',
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam tomorrow at 09:00 — LX 10th floor', 'END:VALARM',
       'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:CSC213 final exam in 2 hours', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'csc213-final-exam.ics'; document.body.appendChild(a); a.click(); a.remove(); this.toast('📅 Calendar event downloaded', 'info'); } catch (e) {}
@@ -8735,6 +8839,50 @@ class Component extends DCLogic {
       if (ph !== lastPhase) { if (ph === 'during') { this.confetti(); this.toast('🍀 Good luck on your final exam!', 'level'); } lastPhase = ph; this.setState({ cdTick: Date.now() }); }
       else if (p.s === 0) this.setState({ cdTick: Date.now() });
     }, 1000);
+  }
+
+  // =================== final exam: scope, readiness, instructions page ===================
+  // Scope: "Lecture #9 (C4 Model) onwards" → C4 model (Week 08 architecture page), Week 10 and Week 12
+  isFinalScope(q) { return q.wk === '10' || q.wk === '12' || (q.wk === '08' && /\bC4\b/.test(q.prompt + ' ' + q.expl)); }
+  finalSections() { return ['arch', 'db10', 'forms10', 'ui10', 'impl12', 'maint12', 'vibe12']; }
+  readiness() {
+    const s = this.state; const secs = this.finalSections();
+    const secFrac = secs.filter(k => s.done[k]).length / secs.length;
+    const tests = ['best10', 'best12']; const testFrac = tests.filter(k => typeof s[k] === 'number' && s[k] >= 70).length / tests.length;
+    // practice counts final-scope bank questions actually answered (not just shown)
+    const ans = this.lsGet('csc213-final-answered', {});
+    const pracFrac = Math.min(1, this.QB.filter(q => this.isFinalScope(q) && ans[q.id]).length / 60);
+    return { pct: Math.round(100 * (0.4 * secFrac + 0.3 * testFrac + 0.3 * pracFrac)), secFrac, testFrac, pracFrac };
+  }
+  finalChecklist() {
+    return [
+      ['notes', 'One A4 sheet (portrait) of my own handwritten notes, both sides'],
+      ['pens', 'Pens and/or pencils'],
+      ['dict', 'Paper-based dictionary (optional)'],
+      ['uniform', 'Student uniform'],
+      ['vp', 'Practised a case study in Visual Paradigm (offline version, no sign-in)'],
+      ['early', 'Plan to arrive by 08:30 — at least 30 minutes early'],
+      ['phone', 'Phone switched off and put away on arrival']
+    ];
+  }
+  finalVals() {
+    const s = this.state; const r = this.readiness(); const chk = this.lsGet('csc213-final-check', {});
+    const items = this.finalChecklist();
+    const done = items.filter(x => chk[x[0]]).length;
+    return {
+      isFinal: s.tab === 'final', goFinal: () => this.setTab('final'),
+      finalNavStyle: Object.assign({}, this.navVals().homeNavStyle, { borderLeft: s.tab === 'final' ? '4px solid var(--color-accent)' : '4px solid transparent', background: s.tab === 'final' ? 'rgba(250,246,240,.1)' : 'none', color: s.tab === 'final' ? 'var(--color-bg)' : 'var(--color-neutral-400)' }),
+      readyPct: r.pct + '%',
+      readyNote: 'Sections ' + Math.round(100 * r.secFrac) + '% · tests passed ' + Math.round(100 * r.testFrac) + '% · practice ' + Math.round(100 * r.pracFrac) + '%',
+      finalChecks: items.map(x => ({ label: x[1], mark: chk[x[0]] ? '✓' : '', style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: '14px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, border: '1.5px solid ' + (chk[x[0]] ? 'var(--color-accent-2-300)' : 'var(--color-line)'), background: chk[x[0]] ? 'var(--color-accent-2-100)' : '#fff', color: 'var(--color-text)' },
+        boxStyle: { width: '24px', height: '24px', flexShrink: 0, borderRadius: '8px', display: 'grid', placeItems: 'center', fontWeight: 900, color: '#fff', background: chk[x[0]] ? 'var(--color-accent-2)' : 'transparent', border: '2px solid ' + (chk[x[0]] ? 'var(--color-accent-2)' : 'var(--color-neutral-400)') },
+        onClick: () => { const c = Object.assign({}, this.lsGet('csc213-final-check', {})); c[x[0]] = !c[x[0]]; this.lsSet('csc213-final-check', c); this.setState({ finalTick: Date.now() }); if (c[x[0]] && items.every(y => c[y[0]])) { this.confetti(); this.toast('🎒 All packed — you’re ready for the final!', 'badge'); } } })),
+      finalCheckCount: done + ' / ' + items.length + ' ready',
+      finalCheckBar: { height: '100%', width: Math.round(100 * done / items.length) + '%', background: 'var(--color-accent-2)', borderRadius: '999px', transition: 'width .3s' },
+      finalPracticeStart: () => { this.setState({ qbLvl: 'all' }); this.startQB('final'); },
+      goC4: () => this.setTab('arch'), goDb: () => this.setTab('db10'), goForms: () => this.setTab('forms10'), goUi: () => this.setTab('ui10'),
+      goImpl: () => this.setTab('impl12'), goMaint: () => this.setTab('maint12'), goVibe: () => this.setTab('vibe12')
+    };
   }
 
 }

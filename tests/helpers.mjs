@@ -50,7 +50,7 @@ export function makeApp(store = {}) {
 }
 
 export function allTabs(app) {
-  const tabs = ['home', 'arcade', 'qbank', 'glossary', 'review'];
+  const tabs = ['home', 'arcade', 'qbank', 'glossary', 'review', 'final'];
   for (const w of app.WEEKS) for (const it of w.items) tabs.push(it[0]);
   return tabs;
 }
