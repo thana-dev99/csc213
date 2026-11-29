@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js": "assets/js/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom.production.min.js"};</script><title>CSC213 Review Hub · Systems Analysis &amp; Design</title><meta name="description" content="Interactive review lessons, flashcards, post-tests and practice games for CSC213 Systems Analysis and Design."><meta name="theme-color" content="#2b3440"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%232b3440%22/%3E%3Ccircle cx=%2232%22 cy=%2228%22 r=%2213%22 fill=%22%23e95f43%22/%3E%3Crect x=%2216%22 y=%2246%22 width=%2232%22 height=%226%22 rx=%223%22 fill=%22%232f9c8e%22/%3E%3C/svg%3E"><script>try{if(JSON.parse(localStorage.getItem("csc213-theme"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-PSI2XqdKijm8mCtVHIu/EFbZe8CJ9adIeV/H5StUY3Y=' 'sha256-xRWAJNJ0Hpi3TlE24NMnGU+5bn7w1OZuB6XAKtZsvIY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js": "assets/js/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom.production.min.js"};</script><title>CSC213 Review Hub · Systems Analysis &amp; Design</title><meta name="description" content="Interactive review lessons, flashcards, post-tests and practice games for CSC213 Systems Analysis and Design."><meta name="theme-color" content="#2b3440"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%232b3440%22/%3E%3Ccircle cx=%2232%22 cy=%2228%22 r=%2213%22 fill=%22%23e95f43%22/%3E%3Crect x=%2216%22 y=%2246%22 width=%2232%22 height=%226%22 rx=%223%22 fill=%22%232f9c8e%22/%3E%3C/svg%3E"><script>try{if(JSON.parse(localStorage.getItem("csc213-theme"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/js/dc-runtime.js"></script>
@@ -395,7 +395,6 @@ details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: "+"; display: inline-block; width: 22px; height: 22px; border-radius: 999px; background: var(--color-accent-100); color: var(--color-accent-700); font-weight: 800; text-align: center; line-height: 22px; margin-right: 10px; }
 details[open] > summary::before { content: "–"; }
 </style>
-<script src="assets/js/image-slot.js"></script>
 <style>
 html,body{margin:0;background:var(--color-bg)}
 a{color:var(--color-accent-700)} a:hover{color:var(--color-accent)}
@@ -634,7 +633,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
   <div style="font-weight:800;font-size:17px">💾 Your progress lives on this device</div>
   <p style="margin:6px 0 12px;font-size:14px;line-height:1.55;color:var(--color-neutral-700)">Moving to another phone or computer? Download a backup (or copy the code), then paste it here on the other device to restore sections, scores, XP, badges and flashcards.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" sc-camel-on-click="{{ backupDownload }}">⬇ Download backup</button><button class="btn btn-secondary" sc-camel-on-click="{{ backupCopy }}">📋 Copy backup code</button></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center"><input class="input" style="flex:1;min-width:220px" placeholder="Paste a backup code to restore…" value="{{ restoreText }}" sc-camel-on-change="{{ onRestoreText }}"><button class="btn btn-primary" sc-camel-on-click="{{ restoreNow }}">Restore</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center"><input class="input" style="flex:1;min-width:220px" placeholder="Paste a backup code to restore…" value="{{ restoreText }}" sc-camel-on-change="{{ onRestoreText }}"><button class="btn btn-primary" sc-camel-on-click="{{ restoreNow }}">{{ restoreLabel }}</button></div>
 </div>
 
 </section></sc-if>
@@ -988,7 +987,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
           <li>Valacich &amp; George, <em>MSAD</em> 10e — Chapter 1, “The Systems Development Environment”</li>
           <li>Dennis, Wixom &amp; Roth, <em>SAD</em> 8e — Chapter 2, methodology comparisons &amp; the criteria table</li>
           <li>The Agile Manifesto in full: <a href="https://www.agilealliance.org" target="_blank" rel="noopener">agilealliance.org</a></li>
-          <li>XP practices: <a href="http://www.extremeprogramming.org" target="_blank" rel="noopener">extremeprogramming.org</a></li>
+          <li>XP practices: <a href="https://en.wikipedia.org/wiki/Extreme_programming" target="_blank" rel="noopener">Wikipedia — Extreme programming</a></li>
         </ul>
       </div>
     </div>
@@ -1930,7 +1929,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
         <li><a href="https://www.investopedia.com/terms/n/npv.asp" target="_blank" rel="noopener">Investopedia — Net Present Value (NPV)</a>: a plain-language walkthrough of the formula used in the money lab above</li>
         <li><a href="https://www.investopedia.com/terms/r/returnoninvestment.asp" target="_blank" rel="noopener">Investopedia — Return on Investment (ROI)</a></li>
         <li><a href="https://www.pmi.org/learning/library/feasibility-analysis-decision-tool-project-managers-8177" target="_blank" rel="noopener">Project Management Institute — feasibility analysis as a decision tool</a></li>
-        <li><a href="https://www.techtarget.com/searchcio/definition/total-cost-of-ownership-TCO" target="_blank" rel="noopener">TechTarget — Total Cost of Ownership (TCO)</a>: how one-time and recurring costs combine in practice</li>
+        <li><a href="https://www.techtarget.com/searchdatacenter/definition/TCO" target="_blank" rel="noopener">TechTarget — Total Cost of Ownership (TCO)</a>: how one-time and recurring costs combine in practice</li>
       </ul>
     </div>
 
@@ -2269,7 +2268,7 @@ html[data-theme="dark"] .v2-tour-card { background: #1d2127; }
       </ul>
       <div style="font-weight:800;margin:14px 0 8px">Around the web</div>
       <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8">
-        <li><a href="https://www.iiba.org/business-analysis-key-concepts/requirements-classification-schema/" target="_blank" rel="noopener">IIBA — requirements classification (business, stakeholder, functional, nonfunctional)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Requirements_analysis" target="_blank" rel="noopener">Wikipedia — Requirements analysis (types of requirements: business, user, functional, nonfunctional)</a></li>
         <li><a href="https://www.usability.gov/how-to-and-tools/methods/personas.html" target="_blank" rel="noopener">Usability.gov — personas, in plain terms</a></li>
         <li><a href="https://www.agilealliance.org/glossary/user-stories/" target="_blank" rel="noopener">Agile Alliance — user stories glossary and format</a></li>
       </ul>
@@ -7798,7 +7797,16 @@ class Component extends DCLogic {
 
 
   // =================== v2 layer: hub, navigation, arcade, review, flashcards ===================
-  lsGet(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  lsGet(k, d) {
+    // never trust stored values: wrong types fall back to the default
+    try {
+      const v = JSON.parse(localStorage.getItem(k)); if (v == null) return d;
+      if (Array.isArray(d)) return Array.isArray(v) ? v : d;
+      if (d && typeof d === 'object') return (v && typeof v === 'object' && !Array.isArray(v)) ? v : d;
+      if (typeof d === 'boolean') return typeof v === 'boolean' ? v : d;
+      return (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') ? v : d;
+    } catch (e) { return d; }
+  }
   lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   componentDidMount() {
     this.componentDidMount12();
@@ -7853,7 +7861,7 @@ class Component extends DCLogic {
   banksById() { return { wk1: this.Q, wk2: this.Q2, wk3: this.Q3, wk4: this.Q4, wk5: this.Q5, wk6: this.Q6, wk7: this.Q7, wk8: this.Q8, wk10: this.Q10, wk12: this.Q12 }; }
   buildRev() {
     const b = this.banksById();
-    return this.lsGet('csc213-missed', []).map(ref => { const p = ref.split(':'); const q = b[p[0]] && b[p[0]][+p[1]]; if (p[0] === 'qb') { const q2 = this.qbById(p[1]); return q2 ? Object.assign({}, q2, { _ref: ref }) : null; } return q ? Object.assign({}, q, { _ref: ref }) : null; }).filter(Boolean);
+    return this.lsGet('csc213-missed', []).filter(ref => typeof ref === 'string' && ref.length < 80).map(ref => { const p = ref.split(':'); const q = b[p[0]] && b[p[0]][+p[1]]; if (p[0] === 'qb') { const q2 = this.qbById(p[1]); return q2 ? Object.assign({}, q2, { _ref: ref }) : null; } return q ? Object.assign({}, q, { _ref: ref }) : null; }).filter(Boolean);
   }
   saveMissed(list) { this.lsSet('csc213-missed', list); this.setState({ missedN: list.length }); }
   bank() { const b = this.state.quiz.bank; return b === 'rev' ? (this.REV || []) : (b === 'qb' ? (this.QBSEL || []) : this.bank12()); }
@@ -8259,7 +8267,15 @@ class Component extends DCLogic {
   }
 
   // =================== gamification: XP, levels, streaks, badges, toasts, sound ===================
-  gData() { const d = this.lsGet('csc213-xp', null) || {}; d.xp = d.xp || 0; d.days = d.days || []; d.badges = d.badges || {}; d.st = d.st || {}; return d; }
+  gData() {
+    const d = this.lsGet('csc213-xp', {});
+    d.xp = Number.isFinite(d.xp) && d.xp >= 0 ? Math.min(d.xp, 1e7) : 0;
+    d.days = Array.isArray(d.days) ? d.days.filter(x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)) : [];
+    d.badges = d.badges && typeof d.badges === 'object' && !Array.isArray(d.badges) ? d.badges : {};
+    d.st = d.st && typeof d.st === 'object' && !Array.isArray(d.st) ? d.st : {};
+    for (const k in d.st) if (!Number.isFinite(d.st[k])) delete d.st[k];
+    return d;
+  }
   gSave(d) { this.lsSet('csc213-xp', d); this.setState({ gdat: d }); }
   today() { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
   streakOf(days) {
@@ -8379,13 +8395,28 @@ class Component extends DCLogic {
     try { const blob = new Blob([this.backupCode()], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'csc213-progress-' + this.today() + '.txt'; document.body.appendChild(a); a.click(); a.remove(); this.toast('💾 Backup file downloaded', 'info'); } catch (e) { this.toast('Backup failed', 'info'); }
   }
   doBackupCopy() { try { navigator.clipboard.writeText(this.backupCode()).then(() => this.toast('📋 Backup code copied', 'info')); } catch (e) { this.toast('Copy failed — use Download instead', 'info'); } }
+  restoreParse(code) {
+    // a backup may come from anywhere: accept only known keys, sane sizes and valid JSON values
+    const ALLOWED = /^csc213-(w1|w10|w12|xp|missed|fc-known|arcade|qb|qb-seen|dq|last|theme|sound|tour|news)$/;
+    if (typeof code !== 'string' || code.length > 2000000) throw new Error('size');
+    const o = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('shape');
+    const out = {};
+    for (const k of Object.keys(o)) {
+      if (!ALLOWED.test(k)) continue;
+      const v = o[k]; if (typeof v !== 'string' || v.length > 500000) continue;
+      try { JSON.parse(v); } catch (e) { continue; }
+      out[k] = v;
+    }
+    if (!Object.keys(out).length) throw new Error('empty');
+    return out;
+  }
   doRestore() {
-    try {
-      const o = JSON.parse(decodeURIComponent(escape(atob((this.state.restoreText || '').trim()))));
-      let n = 0; for (const k in o) if (k.indexOf('csc213') === 0) { localStorage.setItem(k, o[k]); n++; }
-      if (!n) throw new Error('empty');
-      this.toast('✅ Progress restored — reloading…', 'badge'); setTimeout(() => location.reload(), 900);
-    } catch (e) { this.toast('That code is not a valid backup', 'info'); }
+    let data;
+    try { data = this.restoreParse(this.state.restoreText || ''); } catch (e) { this.setState({ restoreArm: false }); this.toast('That code is not a valid backup', 'info'); return; }
+    if (!this.state.restoreArm) { this.setState({ restoreArm: true }); this.toast('Tap “Confirm restore” to replace the progress on this device', 'info'); return; }
+    try { for (const k in data) localStorage.setItem(k, data[k]); } catch (e) { this.toast('Could not save — storage is full or blocked', 'info'); return; }
+    this.toast('✅ Progress restored — reloading…', 'badge'); setTimeout(() => location.reload(), 900);
   }
   // ---- keyboard shortcuts ----
   onKey(e) {
@@ -8448,7 +8479,7 @@ class Component extends DCLogic {
       goGlossary: () => this.setTab('glossary'), isGlossary: s.tab === 'glossary', glossNavStyle: null,
       showKeys: () => this.toast('⌨ 1–4 or A–D answer · Enter next · F flip card · ← → cards · K got it · ? help', 'info'),
       backupDownload: () => this.doBackupDownload(), backupCopy: () => this.doBackupCopy(), restoreNow: () => this.doRestore(),
-      restoreText: s.restoreText || '', onRestoreText: e => this.setState({ restoreText: e.target.value }),
+      restoreText: s.restoreText || '', onRestoreText: e => this.setState({ restoreText: e.target.value, restoreArm: false }), restoreLabel: s.restoreArm ? 'Confirm restore' : 'Restore',
       examLabel: ex ? '⏱ ' + mm + ':' + String(ss).padStart(2, '0') : '',
       examStyle: ex ? { display: 'inline-flex', alignItems: 'center', borderRadius: '999px', padding: '4px 12px', fontWeight: 800, fontSize: '13px', background: s.examLeft <= 60 ? 'var(--color-accent)' : 'var(--color-text)', color: s.examLeft <= 60 ? '#fff' : 'var(--color-bg)' } : { display: 'none' },
       qbTimedBtns: [[false, 'Untimed'], [true, '⏱ Timed — 1 min per question']].map(x => ({ label: x[1], style: Object.assign(this.optBase(true), { width: 'auto', flex: '1 1 120px', textAlign: 'center', fontWeight: 800, fontSize: '14px', padding: '9px 14px', background: !!s.qbTimed === x[0] ? 'var(--color-text)' : 'var(--color-bg)', color: !!s.qbTimed === x[0] ? 'var(--color-bg)' : 'var(--color-text)' }), onClick: () => this.setState({ qbTimed: x[0] }) }))

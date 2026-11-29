@@ -1,0 +1,7 @@
+# GitHub Pages: publish the site only — keep test and tooling files off the public website.
+exclude:
+  - tests
+  - package.json
+  - .github
+  - .gitignore
+  - "*.pdf"

@@ -1,0 +1,11 @@
+{
+  "name": "csc213-review-hub",
+  "private": true,
+  "description": "CSC213 Systems Analysis & Design review site — tests only, no build dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/app.test.mjs tests/static.test.mjs",
+    "links": "node tests/links.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
