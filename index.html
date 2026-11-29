@@ -8418,35 +8418,35 @@ class Component extends DCLogic {
   // =================== encouragement, background art, week icons ===================
   cheers() {
     return [
-      'ทุกข้อที่ตอบผิดวันนี้ คือข้อที่จะไม่พลาดในวันสอบ 💪',
-      'ไม่ต้องรีบ อ่านโจทย์ให้จบก่อนตอบ — คุณทำได้ ✨',
-      'เก่งขึ้นทีละนิดทุกวัน ดีกว่าอ่านรวดเดียวคืนก่อนสอบ 📚',
-      'ตอบผิดได้ ไม่เป็นไร — นั่นแหละคือการเรียนรู้ 🌱',
-      'หายใจลึก ๆ แล้วเริ่มข้อแรกกันเลย 🧘',
-      'นักวิเคราะห์ระบบที่เก่ง เริ่มจากการตั้งคำถามที่ดี 🔍',
-      'คะแนนไม่ได้ตัดสินตัวคุณ แต่บอกว่าควรทบทวนตรงไหน 🧭',
-      'ทำ Practice วันละ 15 ข้อ เท่ากับ 105 ข้อต่อสัปดาห์แล้วนะ 🔥',
-      'อ่านคำอธิบายเฉลยทุกข้อ แม้ข้อที่ตอบถูกก็ตาม 💡',
-      'Diagram ที่ดีเริ่มจาก boundary ที่ชัด — การทบทวนที่ดีก็เหมือนกัน 🗺',
-      'You’ve got this! เราเชียร์อยู่นะ 📣',
-      'ความพยายามไม่เคยทรยศใคร 🌟',
-      'ข้อยากคือโอกาสได้ XP เพิ่ม 😉',
-      'ไม่มีใครเกิดมาเขียน DFD เป็น ทุกคนฝึกมาทั้งนั้น ✏️',
-      'เก็บทีละ section ไม่ต้องกดดันตัวเอง 🐢',
-      'ไม่แน่ใจข้อไหน ลองตัดตัวเลือกที่ผิดแน่ ๆ ออกก่อน ✂️',
-      'ทุกครั้งที่ทบทวน สมองจะจำได้แม่นขึ้นอีกนิด 🧠',
-      'วันนี้เก่งกว่าเมื่อวานแล้ว ไปต่อกัน 🚀',
-      'ข้อที่พลาดไป เก็บไว้ใน Review mistakes แล้ว กลับมาเก็บทีหลังได้ 🛠',
-      'ตั้งใจทำ แต่ไม่ต้องเครียด สนุกกับการเรียนนะ 🎈',
-      'Requirement ที่ชัดช่วยให้ระบบดี — เป้าหมายที่ชัดก็ช่วยให้สอบได้ดี 🎯',
-      'พักสายตาสักนิดแล้วค่อยลุยต่อก็ได้ ☕'
+      'Every question you miss today is one you won’t miss on exam day. 💪',
+      'No rush — read the whole question before you answer. You’ve got this! ✨',
+      'A little every day beats cramming the night before. 📚',
+      'Mistakes are fine — that’s exactly how learning happens. 🌱',
+      'Take a deep breath, then start with question one. 🧘',
+      'Great systems analysts start by asking great questions. 🔍',
+      'A score doesn’t define you — it shows you what to review next. 🧭',
+      '15 practice questions a day adds up to 105 a week! 🔥',
+      'Read every explanation — even for the questions you got right. 💡',
+      'A good diagram starts with a clear boundary — so does good revision. 🗺',
+      'You’ve got this — we’re cheering for you! 📣',
+      'Effort always pays off. 🌟',
+      'Hard questions are just bonus XP in disguise. 😉',
+      'Nobody is born knowing how to draw a DFD — everyone practised. ✏️',
+      'One section at a time. No need to rush yourself. 🐢',
+      'Not sure? Eliminate the answers you know are wrong first. ✂️',
+      'Every review makes the memory a little stronger. 🧠',
+      'You’re already better than yesterday — keep going! 🚀',
+      'Missed one? It’s saved in Review mistakes for later. 🛠',
+      'Focus, but don’t stress — enjoy the learning. 🎈',
+      'Clear requirements make good systems; clear goals make good exams. 🎯',
+      'Rest your eyes for a minute, then keep going. ☕'
     ];
   }
   cheerEnds(pct) {
-    if (pct >= 90) return ['🏆', 'สุดยอด! เข้าใจเนื้อหานี้ดีมากแล้ว ลองไปท้าทาย Practice ระดับ Hard ต่อเลย'];
-    if (pct >= 70) return ['🎉', 'ผ่านแล้ว เก่งมาก! ทบทวนข้อที่พลาดใน Review mistakes อีกนิดจะยิ่งแน่น'];
-    if (pct >= 50) return ['💪', 'ใกล้แล้ว! กลับไปอ่านหัวข้อที่พลาด แล้วลองใหม่ คะแนนจะขึ้นแน่นอน'];
-    return ['🌱', 'ไม่เป็นไรเลย นี่คือจุดเริ่มต้น ลองเปิด flashcards ของสัปดาห์นี้ แล้วกลับมาสู้ใหม่นะ'];
+    if (pct >= 90) return ['🏆', 'Outstanding! You really know this topic — try the Hard practice questions next.'];
+    if (pct >= 70) return ['🎉', 'You passed — great job! A quick pass through Review mistakes will lock it in.'];
+    if (pct >= 50) return ['💪', 'So close! Revisit the topics you missed and try again — your score will go up.'];
+    return ['🌱', 'That’s okay — this is your starting point. Try this week’s flashcards, then come back and try again.'];
   }
   weekIcon(n) { return { '01': '🧭', '02': '💰', '03': '🔍', '04': '🎭', '05': '🔀', '06': '🗂', '07': '🧩', '08': '🏗', '10': '🗄', '12': '🚀' }[n] || '📘'; }
   extraVals() {
